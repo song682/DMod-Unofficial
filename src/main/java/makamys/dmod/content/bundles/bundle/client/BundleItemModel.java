@@ -6,10 +6,6 @@ import decok.dfcdvadstf.catframe.model.BakedModelCache;
 import decok.dfcdvadstf.catframe.model.ModelRegistry;
 import decok.dfcdvadstf.catframe.model.render.UniformRenderPipeline;
 import decok.dfcdvadstf.catframe.model.render.api.RenderPhase;
-import decok.dfcdvadstf.catframe.model.render.api.RenderTypeKey;
-import decok.dfcdvadstf.catframe.model.render.pipeline.RenderCommandBuffers;
-import decok.dfcdvadstf.catframe.model.render.pipeline.RenderSubmit;
-import decok.dfcdvadstf.catframe.model.render.pipeline.RenderTypeRegistry;
 import decok.dfcdvadstf.catframe.model.state.BlockStateModelPart;
 import decok.dfcdvadstf.catframe.model.state.item.EvalResult;
 import decok.dfcdvadstf.catframe.model.state.item.ItemStateModel;
@@ -17,10 +13,8 @@ import decok.dfcdvadstf.catframe.model.state.item.ItemStateNode;
 import decok.dfcdvadstf.catframe.model.state.item.ItemStateRoot;
 import decok.dfcdvadstf.catframe.model.state.property.ItemProperties;
 import makamys.dmod.content.bundles.bundle.BundleContents;
-import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
 
 import javax.annotation.Nullable;
 import javax.vecmath.Matrix4d;
@@ -53,17 +47,6 @@ public class BundleItemModel extends ItemStateModel {
     /** 决策树中代表"袋内选中物品"层的特殊模型路径（资源侧为空模型占位）。 */
     public static final String BUNDLE_SELECTED_ITEM_MARKER = "dmod:item/bundle_selected_item";
     public static final String BUNDLE_SELECTED_ITEM_NODE = "dmod:bundle_selected_item";
-
-    /**
-     * 袋口前片专用的末尾渲染组。半透明选中物品会被 CatFrame 排到普通不透明层之后；
-     * 若袋口仍走常规组，它就会先于半透明内容绘制，内容物便会透过袋面露出背景。
-     */
-    private static final RenderTypeKey BUNDLE_FRONT_BLOCK_ATLAS = RenderTypeRegistry.register(
-            new ResourceLocation("dmod", "bundle_front_block_atlas"),
-            TextureMap.locationBlocksTexture, true, Integer.MAX_VALUE);
-    private static final RenderTypeKey BUNDLE_FRONT_ITEM_ATLAS = RenderTypeRegistry.register(
-            new ResourceLocation("dmod", "bundle_front_item_atlas"),
-            TextureMap.locationItemsTexture, true, Integer.MAX_VALUE);
 
     private BundleItemModel(ItemStateNode rootNode) {
         super(rootNode);
@@ -133,42 +116,8 @@ public class BundleItemModel extends ItemStateModel {
 
             // transformation：命中 ModelLeaf 声明的物品模型渲染变换（可选，默认单位变换）
             Matrix4d transformation = findTransformationForModel(getRootNode(), path);
-            if (phase == RenderPhase.ITEM_GUI && isBundleFrontLayer(path)) {
-                // 等半透明物品层全部完成后再画袋口，保持高版本 appendItemLayers 的
-                // back -> selected item -> front 顺序，不让玻璃等半透明物品盖过袋面。
-                renderBundleFrontLayer(part, stack, phase, props, preTransform, transformation);
-            } else {
-                UniformRenderPipeline.renderItemQuads(part, stack, phase,
-                        null, 0, 0, 0, null, preTransform, transformation, props);
-            }
-        }
-    }
-
-    private static boolean isBundleFrontLayer(String path) {
-        return path.equals("dmod:item/bundle_open_front")
-                || (path.startsWith("dmod:item/") && path.endsWith("_bundle_open_front"));
-    }
-
-    /**
-     * 将袋口前片提交到比 CatFrame 普通半透明组更晚的渲染组。
-     * 两个 atlas 子部件分别使用对应的 atlas，但共享同一末尾排序键。
-     */
-    private static void renderBundleFrontLayer(BlockStateModelPart part, ItemStack stack,
-                                               RenderPhase phase, Map<String, Comparable<?>> props,
-                                               @Nullable Matrix4d preTransform,
-                                               @Nullable Matrix4d transformation) {
-        BlockStateModelPart[] split = part.atlasSplit();
-        for (int i = 0; i < split.length; i++) {
-            BlockStateModelPart sub = split[i];
-            if (sub == null || sub.isEmpty()) continue;
-            RenderTypeKey type = i == 0 ? BUNDLE_FRONT_BLOCK_ATLAS : BUNDLE_FRONT_ITEM_ATLAS;
-            RenderCommandBuffers.submit(new RenderSubmit(
-                    phase, sub, type,
-                    0, 0, 0, 0,
-                    null, stack, null, 0,
-                    preTransform, transformation,
-                    false, true,
-                    null, props));
+            UniformRenderPipeline.renderItemQuads(part, stack, phase,
+                    null, 0, 0, 0, null, preTransform, transformation, props);
         }
     }
 

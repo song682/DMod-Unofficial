@@ -1,5 +1,5 @@
 {
-    "parent": "minecraft:item/generated",
+    "parent": "dmod:item/template_bundle_open_back",
     "textures": {
         "layer0": "dmod:items/blue_bundle_open_back"
     }
