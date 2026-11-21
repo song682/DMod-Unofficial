@@ -16,7 +16,7 @@ import makamys.dmod.content.bundles.bundle.BundleContents;
 import makamys.dmod.content.bundles.bundle.client.BundleClientTooltipComponent;
 import makamys.dmod.content.bundles.bundle.client.BundleItemModel;
 import makamys.dmod.content.bundles.bundle.client.BundleTooltipComponent;
-import makamys.dmod.content.village.block.GridStone;
+import makamys.dmod.content.village.block.GrindStone;
 import makamys.dmod.future.item.ItemFuture;
 import net.minecraft.item.Item;
 import net.minecraftforge.client.event.TextureStitchEvent;
@@ -49,8 +49,8 @@ public class DProxyClient extends DProxyCommon {
      * and ceiling orientations depend on).
      */
     private void registerBlockModels() {
-        if (DModBlocks.gridstone instanceof GridStone) {
-            GridStone gridstone = (GridStone) DModBlocks.gridstone;
+        if (DModBlocks.gridstone instanceof GrindStone) {
+            GrindStone gridstone = (GrindStone) DModBlocks.gridstone;
             ModelRegistry.registerStateDefinition(gridstone, gridstone.getStateDefinition());
             ModernBlock.register(gridstone);
         }

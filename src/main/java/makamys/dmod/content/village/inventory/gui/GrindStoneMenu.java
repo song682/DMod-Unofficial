@@ -26,7 +26,7 @@ import net.minecraft.world.World;
  * book turns back into a plain book), and awards experience equal to the
  * removed enchantments' minimum enchanting cost.
  */
-public class GridStoneMenu extends AbstractContainerMenu {
+public class GrindStoneMenu extends AbstractContainerMenu {
 
     public static final int INPUT_SLOT = 0;
     public static final int ADDITIONAL_SLOT = 1;
@@ -45,7 +45,7 @@ public class GridStoneMenu extends AbstractContainerMenu {
     private final int posZ;
     private final Random rand = new Random();
 
-    public GridStoneMenu(InventoryPlayer playerInventory, World world, int x, int y, int z) {
+    public GrindStoneMenu(InventoryPlayer playerInventory, World world, int x, int y, int z) {
         // The input container is created before super() runs, so it cannot call
         // back into the menu; the result is refreshed after every click and on
         // each tick instead (equivalent to the high-version "recompute on
@@ -79,7 +79,7 @@ public class GridStoneMenu extends AbstractContainerMenu {
 
             @Override
             public void onPickupFromSlot(EntityPlayer player, ItemStack stack) {
-                GridStoneMenu.this.onResultTaken(player);
+                GrindStoneMenu.this.onResultTaken(player);
                 super.onPickupFromSlot(player, stack);
             }
         });

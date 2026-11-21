@@ -35,7 +35,7 @@ import net.minecraft.world.World;
  * rotation, so the wall ({@code x: 90}) and ceiling ({@code x: 180}) shapes
  * are drawn exactly as in the high version.
  */
-public class GridStone extends ModernBlock {
+public class GrindStone extends ModernBlock {
 
     // Attach face, index order matches the "face" property values below.
     public static final int FACE_FLOOR = 0;
@@ -59,9 +59,9 @@ public class GridStone extends ModernBlock {
     public static final Property<String> FACE = StateDefinitions.stringProp("face", FACE_NAMES);
     public static final Property<String> FACING = StateDefinitions.stringProp("facing", FACING_NAMES);
 
-    private final BlockStateDefinition<GridStone> stateDefinition;
+    private final BlockStateDefinition<GrindStone> stateDefinition;
 
-    public GridStone() {
+    public GrindStone() {
         super(Material.rock);
         this.setBlockName("dmod.gridstone");
         // Fallback icon (break particles / textures missing from a resource pack);
@@ -75,7 +75,7 @@ public class GridStone extends ModernBlock {
         this.setLightOpacity(0);
         this.setCreativeTab(DModTabs.dmodTabInstance);
 
-        this.stateDefinition = new BlockStateDefinition.Builder<GridStone>(this)
+        this.stateDefinition = new BlockStateDefinition.Builder<GrindStone>(this)
                 .add(FACE, FACING)
                 .create();
     }

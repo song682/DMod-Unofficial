@@ -19,7 +19,7 @@ import net.minecraft.util.ResourceLocation;
  * size of 28x21 and is shown whenever an input is occupied but no result exists.
  */
 @SideOnly(Side.CLIENT)
-public class GridStoneScreen extends AbstractContainerScreen<GridStoneMenu> {
+public class GrindStoneScreen extends AbstractContainerScreen<GrindStoneMenu> {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(
             "dmod", "textures/gui/container/grindstone.png");
@@ -31,7 +31,7 @@ public class GridStoneScreen extends AbstractContainerScreen<GridStoneMenu> {
     private static final int ERROR_WIDTH = 28;
     private static final int ERROR_HEIGHT = 21;
 
-    public GridStoneScreen(GridStoneMenu menu) {
+    public GrindStoneScreen(GrindStoneMenu menu) {
         super(menu);
     }
 

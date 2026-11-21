@@ -1,8 +1,8 @@
 package makamys.dmod;
 
 import cpw.mods.fml.common.network.IGuiHandler;
-import makamys.dmod.content.village.inventory.gui.GridStoneScreen;
-import makamys.dmod.content.village.inventory.gui.GridStoneMenu;
+import makamys.dmod.content.village.inventory.gui.GrindStoneScreen;
+import makamys.dmod.content.village.inventory.gui.GrindStoneMenu;
 import makamys.dmod.content.village.inventory.gui.LoomMenu;
 import makamys.dmod.content.village.inventory.gui.LoomScreen;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,7 +17,7 @@ public class DGuiHandler implements IGuiHandler {
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
         switch (id) {
             case GRIDSTONE_GUI_ID:
-                return new GridStoneMenu(player.inventory, world, x, y, z);
+                return new GrindStoneMenu(player.inventory, world, x, y, z);
             case LOOM_GUI_ID:
                 return new LoomMenu(player.inventory, world, x, y, z);
             default:
@@ -29,7 +29,7 @@ public class DGuiHandler implements IGuiHandler {
     public Object getClientGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
         switch (id) {
             case GRIDSTONE_GUI_ID:
-                return new GridStoneScreen(new GridStoneMenu(player.inventory, world, x, y, z));
+                return new GrindStoneScreen(new GrindStoneMenu(player.inventory, world, x, y, z));
             case LOOM_GUI_ID:
                 return new LoomScreen(new LoomMenu(player.inventory, world, x, y, z));
             default:

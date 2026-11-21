@@ -5,7 +5,7 @@ import decok.dfcdvadstf.catframe.recipe.TagRecipeManager;
 import makamys.dmod.ConfigDMod;
 import makamys.dmod.compat.EFRBannerCompat;
 import makamys.dmod.compat.EFRCompat;
-import makamys.dmod.content.village.block.GridStone;
+import makamys.dmod.content.village.block.GrindStone;
 import makamys.dmod.content.village.block.Loom;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -19,7 +19,7 @@ public class DModBlocks {
 
     public static void preInit() {
         if (ConfigDMod.enableGridstone) {
-            gridstone = new GridStone();
+            gridstone = new GrindStone();
             GameRegistry.registerBlock(gridstone, "grindstone");
         }
         
