@@ -37,7 +37,7 @@ import net.minecraft.util.StatCollector;
  * Layout matches the high version: the 4x4 pattern grid sits at (60, 13) with
  * 14x14 cells, the scroller track spans y 9..65 at x 119, the banner preview
  * occupies (141, 8) at 20x40, and the "too many layers" error icon overlays
- * the result slot. Pattern icons are drawn as a grey flag with the EFR mask
+ * the result slot. Pattern icons are drawn as a gray flag with the EFR mask
  * blended additively on top, because EFR stores pattern coverage in the red
  * channel of an opaque mask texture. The preview is composited at runtime via
  * EFR's {@link LayeredColorMaskTexture} into a dynamic texture.
@@ -306,7 +306,7 @@ public class LoomScreen extends AbstractContainerScreen<LoomMenu> {
 
                 EnumBannerPattern pattern = this.selectablePatterns.get(index);
 
-                // Grey flag backing, then the mask added on top. EFR masks are
+                // Gray flag backing, then the mask added on top. EFR masks are
                 // opaque black with coverage in the red channel, so additive
                 // blending keeps the black background invisible.
                 GL11.glDisable(GL11.GL_TEXTURE_2D);
@@ -407,7 +407,7 @@ public class LoomScreen extends AbstractContainerScreen<LoomMenu> {
     // ==================== Keyboard ====================
 
     /**
-     * Restores the vanilla {@code GuiContainer} keyboard behaviour that the
+     * Restores the vanilla {@code GuiContainer} keyboard behavior that the
      * CatFrame base class drops (inventory key closes the screen, hotbar keys,
      * pick-block / drop on the hovered slot), while keeping CatFrame's own
      * widget dispatch for Esc and focused children.

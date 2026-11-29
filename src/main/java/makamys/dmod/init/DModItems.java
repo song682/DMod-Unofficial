@@ -16,6 +16,7 @@ public class DModItems {
 
     public static Item bundle;
     public static Item stainedBundle;
+    public static Item bannerPattern;
     
     public static void preInit() {
         // initItem() consults the shared enableBundle toggle.

@@ -19,8 +19,7 @@ D-Mod is a mod that backports some features from later versions of Minecraft to 
 
 # Known Limitation (Before 2.5.0, developing to address such an issue)
 
-* The bundle has three layers, which let it show the contents in the item like it opens, which causing error when you put a glass or something that opaque in the bundle this will render transparent the bundle layer to the background.
-* And some problem was caused when you open the ui and put the cursor on the item it will render two tooltip background stacked over the legacy tooltip and I'm still debating on how to fix it.
+* And some problem was caused when you open the ui and put the cursor on the item it will render two tooltip background stacked over the legacy tooltip and I'm still debating on how to fix it (Specifically, this occurs in the NEI installed).
 
 # Dependencies
 

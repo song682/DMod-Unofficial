@@ -39,7 +39,7 @@ import java.util.Map;
 public class BundleItemModel extends ItemStateModel {
 
     /** 决策树节点类型名，供 items/ JSON 引用。 */
-    public static final String BUNDLE_SELECTED_ITEM_NODE = "dmod:bundle_selected_item";
+    public static final String BUNDLE_SELECTED_ITEM_NODE = "dmod:bundle/selected_item";
 
     private BundleItemModel(ItemStateNode rootNode) {
         super(rootNode);
