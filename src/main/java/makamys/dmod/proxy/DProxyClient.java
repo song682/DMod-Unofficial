@@ -3,7 +3,6 @@ package makamys.dmod.proxy;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import decok.dfcdvadstf.catframe.model.ModelRegistry;
 import decok.dfcdvadstf.catframe.model.impl.ModernBlock;
@@ -19,7 +18,6 @@ import makamys.dmod.content.bundles.bundle.client.BundleTooltipComponent;
 import makamys.dmod.content.village.block.GrindStone;
 import makamys.dmod.future.item.ItemFuture;
 import net.minecraft.item.Item;
-import net.minecraftforge.client.event.TextureStitchEvent;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 public class DProxyClient extends DProxyCommon {
@@ -38,7 +36,6 @@ public class DProxyClient extends DProxyCommon {
         super.init();
         
         registerBundleTooltips();
-        registerBundleModels();
         registerBlockModels();
     }
 
@@ -53,13 +50,6 @@ public class DProxyClient extends DProxyCommon {
             GrindStone gridstone = (GrindStone) DModBlocks.gridstone;
             ModelRegistry.registerStateDefinition(gridstone, gridstone.getStateDefinition());
             ModernBlock.register(gridstone);
-        }
-    }
-
-    private void registerBundleModels() {
-        if (ConfigDMod.enableBundle) {
-            ModelRegistry.registerItemModel(DModItems.bundle, BundleItemModel.load("dmod", "bundle"));
-            ModelRegistry.registerItemModel(DModItems.stainedBundle, BundleItemModel.load("dmod", "stained_bundle"));
         }
     }
 
@@ -84,13 +74,6 @@ public class DProxyClient extends DProxyCommon {
                 stack)));
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onTextureStitchPost(TextureStitchEvent.Post event) {
-        if (event.map.getTextureType() == 1) {
-            registerBundleModels();
-        }
-    }
-    
     @SubscribeEvent
     public void onItemTooltip(ItemTooltipEvent event) {
         if(event.itemStack.getItem() instanceof ItemFuture) {
