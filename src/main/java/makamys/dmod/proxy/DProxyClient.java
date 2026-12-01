@@ -6,14 +6,15 @@ import java.util.stream.Collectors;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import decok.dfcdvadstf.catframe.model.ModelRegistry;
 import decok.dfcdvadstf.catframe.model.impl.ModernBlock;
+import decok.dfcdvadstf.catframe.model.state.item.ItemStateNode;
 import decok.dfcdvadstf.catframe.ui.screens.inventory.tooltip.ClientTooltipComponent;
 import decok.dfcdvadstf.catframe.world.tooltip.ItemTooltipImages;
 import makamys.dmod.ConfigDMod;
+import makamys.dmod.content.bundles.bundle.client.BundleSelectedItemNode;
 import makamys.dmod.init.DModBlocks;
 import makamys.dmod.init.DModItems;
 import makamys.dmod.content.bundles.bundle.BundleContents;
 import makamys.dmod.content.bundles.bundle.client.BundleClientTooltipComponent;
-import makamys.dmod.content.bundles.bundle.client.BundleItemModel;
 import makamys.dmod.content.bundles.bundle.client.BundleTooltipComponent;
 import makamys.dmod.content.village.block.GrindStone;
 import makamys.dmod.future.item.ItemFuture;
@@ -26,9 +27,8 @@ public class DProxyClient extends DProxyCommon {
     public void preInit() {
         super.preInit();
 
-        // CatFrame parses items/ decision trees during its first texture stitch,
-        // before FML initialization. Register the custom node during preInit.
-        BundleItemModel.registerNodeTypes();
+        ItemStateNode.registerNodeType(BundleSelectedItemNode.BUNDLE_SELECTED_ITEM_NODE,
+                (obj, context) -> new BundleSelectedItemNode());
     }
     
     @Override

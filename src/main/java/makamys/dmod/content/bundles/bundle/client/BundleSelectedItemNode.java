@@ -24,25 +24,9 @@ import java.util.Map;
  * surrounding decision tree from {@code items/} JSON; this class only supplies
  * the dynamic layer that renders the selected bundled stack.
  */
-public final class BundleItemModel {
+public final class BundleSelectedItemNode extends ItemStateNode.SpecialNode {
 
-    /**
-     * 决策树节点类型名，供 items/ JSON 引用。
-     */
     public static final String BUNDLE_SELECTED_ITEM_NODE = "dmod:bundle/selected_item";
-
-    private BundleItemModel() {}
-
-    /**
-     * Register the bundle's custom items/ decision-tree node with CatFrame 0.10.12+.
-     * The node is a {@link ItemStateNode.SpecialNode} that resolves the selected
-     * stack from the live bundle stack at evaluation time and returns it as a
-     * dynamic layer; no placeholder model path is involved.
-     */
-    public static void registerNodeTypes() {
-        ItemStateNode.registerNodeType(BUNDLE_SELECTED_ITEM_NODE,
-                (obj, context) -> new BundleSelectedItemNode());
-    }
 
     /**
      * Special node that appends the bundle's selected stack as a dynamic layer.
@@ -57,24 +41,22 @@ public final class BundleItemModel {
      * {@code renderItemStack} (no vanilla-render fallback), preserving the previous
      * behavior of the hand-written selected-item layer.
      */
-    private static final class BundleSelectedItemNode extends ItemStateNode.SpecialNode {
 
-        @Override
-        public EvalResult evaluate(Map<String, Comparable<?>> properties, @Nullable EvalContext ctx) {
-            if (ctx == null || ctx.getStack() == null) {
-                return EvalResult.empty();
-            }
-            ItemStack selected = BundleContents.getSelectedStack(ctx.getStack());
-            if (selected == null || selected.getItem() == null) {
-                return EvalResult.empty();
-            }
-            // Preserve the previous recursion guard: do not render a bundle inside
-            // another bundle of the same item variant (previously compared against
-            // the same model instance).
-            if (selected.getItem() == ctx.getStack().getItem()) {
-                return EvalResult.empty();
-            }
-            return EvalResult.dynamic(selected);
+    @Override
+    public EvalResult evaluate(Map<String, Comparable<?>> properties, @Nullable EvalContext ctx) {
+        if (ctx == null || ctx.getStack() == null) {
+            return EvalResult.empty();
         }
+        ItemStack selected = BundleContents.getSelectedStack(ctx.getStack());
+        if (selected == null || selected.getItem() == null) {
+            return EvalResult.empty();
+        }
+        // Preserve the previous recursion guard: do not render a bundle inside
+        // another bundle of the same item variant (previously compared against
+        // the same model instance).
+        if (selected.getItem() == ctx.getStack().getItem()) {
+            return EvalResult.empty();
+        }
+        return EvalResult.dynamic(selected);
     }
 }
